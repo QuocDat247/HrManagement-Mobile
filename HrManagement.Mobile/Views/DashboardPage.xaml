@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HrManagement.Mobile.ViewModels"
+             xmlns:dashboard="clr-namespace:HrManagement.Application.Dashboard;assembly=HrManagement.Application"
+             x:Class="HrManagement.Mobile.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="Tổng quan"
+             BackgroundColor="#F3F6F9">
+    <Grid>
+    <ScrollView IsVisible="{Binding HasLoaded}">
+        <VerticalStackLayout Padding="20,18" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Tổng quan nhân sự"
+                           FontSize="25"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D" />
+                    <Label Text="Tình hình nhân sự hiện tại"
+                           TextColor="#667085" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        Text="Đăng xuất"
+                        Command="{Binding SignOutCommand}"
+                        BackgroundColor="#E8EEF4"
+                        TextColor="{StaticResource Primary}"
+                        Padding="12,8" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}" />
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="#B42318" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+                <Border Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E4EAF0"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Tổng nhân viên" TextColor="#667085" />
+                        <Label Text="{Binding Summary.TotalEmployees}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1"
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E4EAF0"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Đang làm việc" TextColor="#667085" />
+                        <Label Text="{Binding Summary.ActiveEmployees}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#16845B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1"
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E4EAF0"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Đang nghỉ" TextColor="#667085" />
+                        <Label Text="{Binding Summary.EmployeesOnLeave}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#B54708" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E4EAF0"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ngừng hoạt động" TextColor="#667085" />
+                        <Label Text="{Binding Summary.InactiveEmployees}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#667085" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Nhân viên mới"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Tải lại"
+                        Command="{Binding LoadCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}" />
+            </Grid>
+            <CollectionView ItemsSource="{Binding Summary.RecentEmployees}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Chưa có dữ liệu nhân viên."
+                           Padding="8"
+                           TextColor="#667085" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dashboard:RecentEmployee">
+                        <Border Margin="0,0,0,8"
+                                Padding="14"
+                                BackgroundColor="White"
+                                Stroke="#E4EAF0"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="3">
+                                    <Label Text="{Binding FullName}"
+                                           FontAttributes="Bold"
+                                           TextColor="#172B4D" />
+                                    <Label Text="{Binding EmployeeCode}"
+                                           FontSize="12"
+                                           TextColor="#667085" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Department}"
+                                       VerticalOptions="Center"
+                                       FontSize="12"
+                                       TextColor="#667085" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#CCF3F6F9"
+              InputTransparent="False">
+            <Border Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="White"
+                    Stroke="#E4EAF0"
+                    StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}"
+                                       HorizontalOptions="Center" />
+                    <Label Text="Đang tải dữ liệu tổng quan..."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#172B4D" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Border IsVisible="{Binding ShowInitialError}"
+                Padding="24"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                BackgroundColor="White"
+                Stroke="#E4EAF0"
+                StrokeShape="RoundRectangle 18">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#B42318"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="Thử tải lại"
+                        Command="{Binding LoadCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

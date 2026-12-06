@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HrManagement.Mobile.ViewModels"
+             x:Class="HrManagement.Mobile.Views.EmployeesPage"
+             x:DataType="vm:EmployeesViewModel"
+             Title="Nhân viên"
+             BackgroundColor="#F3F6F9">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+          Padding="18,16"
+          RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="3">
+                <Label Text="Danh sách nhân viên"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D" />
+                <Label Text="Tìm kiếm, lọc và quản lý hồ sơ"
+                       FontSize="13"
+                       TextColor="#667085" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1"
+                    Text="＋ Thêm"
+                    Clicked="OnAddEmployeeClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Padding="14,8" />
+        </Grid>
+        <SearchBar Grid.Row="1"
+                   Placeholder="Tìm theo mã, tên, phòng ban..."
+                   Text="{Binding SearchText}"
+                   SearchCommand="{Binding LoadCommand}" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Picker Title="Lọc trạng thái"
+                    ItemsSource="{Binding StatusOptions}"
+                    ItemDisplayBinding="{Binding DisplayName, x:DataType=vm:EmployeeStatusFilterOption}"
+                    SelectedItem="{Binding SelectedStatusOption}"
+                    SelectedIndexChanged="OnFilterChanged" />
+            <Button Grid.Column="1"
+                    Text="Xóa lọc"
+                    Command="{Binding ClearFiltersCommand}"
+                    BackgroundColor="#E8EEF4"
+                    TextColor="{StaticResource Primary}" />
+        </Grid>
+        <HorizontalStackLayout Grid.Row="3" Spacing="8">
+            <CheckBox IsChecked="{Binding RequiresProfileCompletionOnly}"
+                      CheckedChanged="OnFilterChanged" />
+            <Label Text="Chỉ hồ sơ cần bổ sung"
+                   VerticalTextAlignment="Center"
+                   TextColor="#475467" />
+        </HorizontalStackLayout>
+        <Label Grid.Row="4"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}"
+               TextColor="#B42318"
+               VerticalOptions="Start" />
+        <CollectionView Grid.Row="5"
+                        ItemsSource="{Binding Employees}"
+                        IsVisible="{Binding HasLoaded}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnEmployeeSelected">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="16"
+                                     Spacing="6"
+                                     IsVisible="{Binding HasLoaded}">
+                    <Label Text="Không tìm thấy nhân viên."
+                           HorizontalTextAlignment="Center"
+                           FontAttributes="Bold"
+                           TextColor="#172B4D" />
+                    <Label Text="Thử thay đổi từ khóa tìm kiếm."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#667085" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:MobileEmployeeListItem">
+                    <Border Margin="0,0,0,10"
+                            Padding="16"
+                            BackgroundColor="White"
+                            Stroke="#E4EAF0"
+                            StrokeShape="RoundRectangle 14">
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto,Auto">
+                            <Label Text="{Binding Employee.FullName}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#172B4D" />
+                            <Label Grid.Row="1"
+                                   Text="{Binding Employee.EmployeeCode}"
+                                   FontSize="13"
+                                   TextColor="#667085" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Grid.RowSpan="2"
+                                                 Spacing="4"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="End">
+                                <Label Text="{Binding StatusLabel}"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Primary}" />
+                                <Label Text="{Binding Employee.Department}"
+                                       HorizontalTextAlignment="End"
+                                       FontSize="12"
+                                       TextColor="#667085" />
+                            </VerticalStackLayout>
+                            <Label Grid.Row="2"
+                                   Grid.ColumnSpan="2"
+                                   IsVisible="{Binding RequiresProfileCompletion}"
+                                   Text="{Binding ProfileCompletionLabel}"
+                                   FontSize="12"
+                                   TextColor="#B54708" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid Grid.Row="5"
+              IsVisible="{Binding IsBusy}"
+              BackgroundColor="#CCF3F6F9"
+              InputTransparent="False">
+            <Border Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="White"
+                    Stroke="#E4EAF0"
+                    StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}"
+                                       HorizontalOptions="Center" />
+                    <Label Text="Đang tải danh sách nhân viên..."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#172B4D" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

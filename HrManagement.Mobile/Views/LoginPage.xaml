@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HrManagement.Mobile.ViewModels"
+             x:Class="HrManagement.Mobile.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="HR Management"
+             BackgroundColor="#F3F6F9">
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Padding="24,36" Spacing="18">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="HR Management"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" />
+                <Label Text="Quản trị nhân sự trên điện thoại"
+                       FontSize="16"
+                       TextColor="#667085" />
+            </VerticalStackLayout>
+
+            <Border Padding="22"
+                    BackgroundColor="White"
+                    Stroke="#E4EAF0"
+                    StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout IsVisible="{Binding ShowOwnerSetup}"
+                                         Spacing="12">
+                        <Label Text="Thiết lập quản trị viên"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D" />
+                        <Label Text="Tạo tài khoản quản trị đầu tiên trên thiết bị này."
+                               TextColor="#667085" />
+                        <Entry Placeholder="Tên đăng nhập"
+                               Text="{Binding Username}"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Entry Placeholder="Họ và tên"
+                               Text="{Binding DisplayName}"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Entry Placeholder="Mật khẩu"
+                               Text="{Binding Password}"
+                               IsPassword="True" />
+                        <Entry Placeholder="Nhập lại mật khẩu"
+                               Text="{Binding ConfirmPassword}"
+                               IsPassword="True" />
+                        <Button Text="Tạo tài khoản"
+                                Command="{Binding CreateInitialOwnerCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding HasRecoveryCode}"
+                                         Spacing="12">
+                        <Label Text="Lưu mã khôi phục"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D" />
+                        <Label Text="Hãy lưu mã này ở nơi an toàn. Mã chỉ được hiển thị một lần."
+                               TextColor="#667085" />
+                        <Border Padding="14"
+                                BackgroundColor="#F3F6F9"
+                                Stroke="#D5DFE8"
+                                StrokeShape="RoundRectangle 10">
+                            <Label Text="{Binding RecoveryCode}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"
+                                   CharacterSpacing="2"
+                                   TextColor="{StaticResource Primary}" />
+                        </Border>
+                        <Button Text="Đã lưu, tiếp tục"
+                                Command="{Binding AcknowledgeRecoveryCodeCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding ShowLoginForm}"
+                                         Spacing="12">
+                        <Label Text="Đăng nhập"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D" />
+                        <Entry Placeholder="Tên đăng nhập"
+                               Text="{Binding Username}"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Entry Placeholder="Mật khẩu"
+                               Text="{Binding Password}"
+                               IsPassword="True"
+                               ReturnType="Go"
+                               ReturnCommand="{Binding LoginCommand}" />
+                        <Button Text="Đăng nhập"
+                                Command="{Binding LoginCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                        <Button Text="Quên mật khẩu? Khôi phục bằng mã"
+                                Command="{Binding ShowPasswordRecoveryCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding ShowRecoveryForm}"
+                                         Spacing="12">
+                        <Label Text="Khôi phục mật khẩu"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D" />
+                        <Label Text="Cần tên đăng nhập Owner và mã khôi phục đã lưu khi tạo tài khoản."
+                               TextColor="#667085" />
+                        <Entry Placeholder="Tên đăng nhập Owner"
+                               Text="{Binding Username}"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Entry Placeholder="Mã khôi phục"
+                               Text="{Binding RecoveryCodeInput}"
+                               IsPassword="True" />
+                        <Entry Placeholder="Mật khẩu mới (tối thiểu 15 ký tự)"
+                               Text="{Binding NewRecoveryPassword}"
+                               IsPassword="True" />
+                        <Entry Placeholder="Xác nhận mật khẩu mới"
+                               Text="{Binding ConfirmRecoveryPassword}"
+                               IsPassword="True" />
+                        <Button Text="Khôi phục mật khẩu"
+                                Command="{Binding RecoverOwnerPasswordCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                        <Button Text="Quay lại đăng nhập"
+                                Command="{Binding CancelPasswordRecoveryCommand}"
+                                BackgroundColor="#E8EEF4"
+                                TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding ShowRecoverySuccess}"
+                                         Spacing="12">
+                        <Label Text="Đã đặt lại mật khẩu"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172B4D" />
+                        <Label Text="Mã khôi phục cũ đã hết hiệu lực. Hãy lưu mã mới trước khi tiếp tục; mã này chỉ hiển thị một lần."
+                               TextColor="#667085" />
+                        <Border Padding="14"
+                                BackgroundColor="#F3F6F9"
+                                Stroke="#D5DFE8"
+                                StrokeShape="RoundRectangle 10">
+                            <Label Text="{Binding NewRecoveryCode}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"
+                                   CharacterSpacing="2"
+                                   TextColor="{StaticResource Primary}" />
+                        </Border>
+                        <Button Text="Đã lưu mã mới, quay lại đăng nhập"
+                                Command="{Binding AcknowledgeNewRecoveryCodeCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           TextColor="#B42318"
+                           LineBreakMode="WordWrap" />
+                    <Button Text="Thử khởi tạo lại"
+                            IsVisible="{Binding ShowInitializationRetry}"
+                            Command="{Binding InitializeCommand}"
+                            BackgroundColor="#E8EEF4"
+                            TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#CCF3F6F9"
+              InputTransparent="False">
+            <Border Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="White"
+                    Stroke="#E4EAF0"
+                    StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}"
+                                       HorizontalOptions="Center" />
+                    <Label Text="Đang xử lý, vui lòng chờ..."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#172B4D" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

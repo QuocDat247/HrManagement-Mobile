@@ -1,0 +1,21 @@
+<Project>
+
+  <PropertyGroup>
+
+    <HrProductEdition>Standard</HrProductEdition>
+    <HrCustomerCode>Generic</HrCustomerCode>
+    <HrReleaseChannel>Production</HrReleaseChannel>
+
+    <HrBrandProductDisplayName>HR Management</HrBrandProductDisplayName>
+    <HrBrandCustomerDisplayName>Bản tiêu chuẩn</HrBrandCustomerDisplayName>
+    <HrBrandSupportLabel>Hỗ trợ kỹ thuật</HrBrandSupportLabel>
+    <HrBrandSupportContact>support@example.com</HrBrandSupportContact>
+
+    <HrFeatureEmployees>true</HrFeatureEmployees>
+    <HrFeatureOrganization>true</HrFeatureOrganization>
+    <HrFeatureTimeManagement>true</HrFeatureTimeManagement>
+    <HrFeaturePayroll>true</HrFeaturePayroll>
+
+  </PropertyGroup>
+
+</Project>
